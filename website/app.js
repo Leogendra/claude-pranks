@@ -27,14 +27,4 @@
       });
     });
   }
-
-  var idsData = document.getElementById("prank-ids");
-  if (idsData) {
-    var ids = JSON.parse(idsData.textContent);
-    var pick = ids[Math.floor(Math.random() * ids.length)];
-    var target = "/pranks/" + pick + "/";
-    var fallback = document.getElementById("fallback");
-    if (fallback) fallback.href = target;
-    window.location.replace(target);
-  }
 })();

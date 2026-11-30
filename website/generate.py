@@ -3,7 +3,6 @@
 folder and produces a plain static site (no server, no build step at request
 time)."""
 
-import json
 import re
 import shutil
 from pathlib import Path
@@ -12,6 +11,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_ROOT = Path(__file__).resolve().parent
 PRANKS_OUT = SITE_ROOT / "pranks"
 RANDOM_OUT = SITE_ROOT / "random"
+
+# Public base URL of the site. Used by the /random/ script, which is fetched
+# with curl and so cannot know its own host. Change it here, then regenerate.
+SITE_URL = "localhost:5500"
 
 FIELD_RE = re.compile(r'^(id|name|tagline|subtlety|chaos):\s*(.*)$')
 
@@ -65,11 +68,6 @@ def escape_html(s):
     )
 
 
-def json_script(value):
-    """JSON-encode for embedding inside <script type="application/json">."""
-    return json.dumps(value).replace("</", "<\\/")
-
-
 def wrap_script(text):
     return (
         "#!/bin/sh\n"
@@ -77,19 +75,12 @@ def wrap_script(text):
         "\n" + text + "EOF\n"
     )
 
-RANDOM_PAGE = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<title>Claude Pranks — Random</title>
-<link rel="stylesheet" href="/style.css" />
-</head>
-<body>
-<p>Redirecting to a random prank... <a id="fallback" href="#">here</a> if nothing happens.</p>
-<script type="application/json" id="prank-ids">{ids_json}</script>
-<script src="/app.js"></script>
-</body>
-</html>
+RANDOM_SCRIPT = """#!/bin/sh
+set -e
+set -- {ids}
+i=$(( $(od -An -N2 -tu2 /dev/urandom) % $# + 1 ))
+eval "id=\\${{$i}}"
+curl -fsSL "{site_url}/pranks/$id/" | sh
 """
 
 INDEX_PAGE = """<!doctype html>
@@ -141,7 +132,9 @@ def main():
         shutil.rmtree(RANDOM_OUT)
     RANDOM_OUT.mkdir(parents=True)
     (RANDOM_OUT / "index.html").write_text(
-        RANDOM_PAGE.format(ids_json=json_script([p["id"] for p in pranks])),
+        RANDOM_SCRIPT.format(
+            ids=" ".join(p["id"] for p in pranks), site_url=SITE_URL
+        ),
         encoding="utf-8",
     )
 
