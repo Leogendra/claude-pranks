@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Claude Pranks — website
+
+Static site, no server, no build step, no dependencies. `generate.py` is a
+one-off script (run manually, never at request time) that scans every
+`../<prank>/` directory, reads `prank.yaml` (id, name, tagline, subtlety,
+chaos) and `CLAUDE.md` (the raw prank text), and produces:
+
+- `pranks/<id>.txt` — the raw prank text, unmodified.
+- `pranks/<id>/index.html` — plaintext-style page (black background, white
+  text, shared `style.css`/`app.js`) whose only payload is the raw text as
+  JSON; `app.js` wraps it in the bash heredoc and renders it:
+  ```
+  #!/bin/sh
+  cat >> "$HOME/.claude/CLAUDE.md" <<'EOF'
+
+  <prank text>
+  EOF
+  ```
+- `index.html` — the only page with any layout: lists every prank, sort
+  buttons for Chaos/Subtlety only (no Stealth, not even disabled).
+- `random/index.html` — client-side random redirect (`Math.random` over the
+  id list) to `/pranks/<id>/`.
+- `style.css` / `app.js` — the two shared, hand-written assets. All HTML
+  pages are generated; these two are not.
+
+## Regenerate after editing a prank
 
 ```sh
-npm create astro@latest -- --template minimal
+python3 generate.py
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Then serve `website/` as static files (any host — clean URLs work out of the
+box because each prank gets its own `<id>/index.html` directory).

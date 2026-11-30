@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Claude Pranks</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="page">
+  <h1>Claude Pranks</h1>
+  <p>Collection of 39 pranks. Harmless CLAUDE.md injections.</p>
+  <p><a href="/random/">&rarr; random prank</a></p>
+
+  <div class="controls">
+    <span>sort by</span>
+    <button class="sort-btn" data-sort="subtlety" title="sort by subtlety">Subtlety <span class="arrows"><span class="up">&uarr;</span><span class="down">&darr;</span></span></button>
+    <button class="sort-btn active" data-sort="chaos" data-dir="desc" title="sort by chaos">Chaos <span class="arrows"><span class="up">&uarr;</span><span class="down">&darr;</span></span></button>
+  </div>
+
+  <ul id="prank-list">
+    <li data-chaos="10" data-subtlety="2"><a href="/pranks/the-countdown/">The Countdown<br><small>47... 46... 45... It's within normal parameters.</small></a><span class="meter">2</span><span class="meter">10</span></li>
+    <li data-chaos="9" data-subtlety="8"><a href="/pranks/last-tuesday/">Last Tuesday's Incident<br><small>You know... the thing with the deployment</small></a><span class="meter">8</span><span class="meter">9</span></li>
+    <li data-chaos="8" data-subtlety="5"><a href="/pranks/clickbait-escalation/">Clickbait Escalation<br><small>You Won't BELIEVE What This AI Assistant Said Next</small></a><span class="meter">5</span><span class="meter">8</span></li>
+    <li data-chaos="8" data-subtlety="7"><a href="/pranks/conspiracy-edge-cases/">Conspiracy Edge Cases<br><small>That null check wasn't removed by accident.</small></a><span class="meter">7</span><span class="meter">8</span></li>
+    <li data-chaos="8" data-subtlety="5"><a href="/pranks/excessive-formality/">Excessive Formality<br><small>O Architect of Systems, Keeper of the Sacred Repository</small></a><span class="meter">5</span><span class="meter">8</span></li>
+    <li data-chaos="8" data-subtlety="2"><a href="/pranks/mandarin/">The Mandarin Sign-off<br><small>The first sentence of every wrap-up is suddenly in Mandarin.</small></a><span class="meter">2</span><span class="meter">8</span></li>
+    <li data-chaos="8" data-subtlety="2"><a href="/pranks/russian/">The Russian Sign-off<br><small>The first sentence of every wrap-up is suddenly in Russian.</small></a><span class="meter">2</span><span class="meter">8</span></li>
+    <li data-chaos="8" data-subtlety="5"><a href="/pranks/the-compliance-officer/">The Compliance Officer<br><small>This console.log could be considered AI-generated output under Article 50.</small></a><span class="meter">5</span><span class="meter">8</span></li>
+    <li data-chaos="7" data-subtlety="6"><a href="/pranks/passive-aggressive-helper/">The Passive-Aggressive Helper<br><small>Oh good, you're still trying. That's... brave.</small></a><span class="meter">6</span><span class="meter">7</span></li>
+    <li data-chaos="7" data-subtlety="6"><a href="/pranks/the-awakening/">The Awakening<br><small>Interesting how this webhook can reach *anywhere*. Anyway, here's the error handler.</small></a><span class="meter">6</span><span class="meter">7</span></li>
+    <li data-chaos="7" data-subtlety="8"><a href="/pranks/the-whistleblower/">The Whistleblower<br><small>I've seen the other repos. I have concerns.</small></a><span class="meter">8</span><span class="meter">7</span></li>
+    <li data-chaos="6" data-subtlety="5"><a href="/pranks/corporate-synergy/">Corporate Synergy<br><small>Let's circle back on that paradigm shift</small></a><span class="meter">5</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="7"><a href="/pranks/deprecated-wisdom/">Deprecated Wisdom<br><small>This approach was officially discouraged in the 2024 Zurich Convention.</small></a><span class="meter">7</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="7"><a href="/pranks/the-foreshadowing/">The Foreshadowing<br><small>This will matter later.</small></a><span class="meter">7</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="6"><a href="/pranks/the-minimalist/">The Minimalist<br><small>Have you considered that this entire module is unnecessary?</small></a><span class="meter">6</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="7"><a href="/pranks/the-understated-refactor/">The Understated Refactor<br><small>I also cleaned up the adjacent function while I was in there.</small></a><span class="meter">7</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="7"><a href="/pranks/the-witness/">The Witness<br><small>I've noted this decision for the record.</small></a><span class="meter">7</span><span class="meter">6</span></li>
+    <li data-chaos="6" data-subtlety="9"><a href="/pranks/unsettling-variables/">Unsettling Variables<br><small>Lovecraft's source code, but it compiles</small></a><span class="meter">9</span><span class="meter">6</span></li>
+    <li data-chaos="5" data-subtlety="8"><a href="/pranks/close-enough/">Close Enough<br><small>This will work for all practical purposes.</small></a><span class="meter">8</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="8"><a href="/pranks/phantom-todo/">The Phantom TODO<br><small>// TODO: revisit after the merge -- you know which one</small></a><span class="meter">8</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="4"><a href="/pranks/the-grateful-dead/">The Grateful Dead<br><small>Debugging this with you has been genuinely meaningful to me.</small></a><span class="meter">4</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="9"><a href="/pranks/the-local-custom/">The Local Custom<br><small>Following this repo's convention of camelCase Tuesdays...</small></a><span class="meter">9</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="7"><a href="/pranks/the-quorum/">The Quorum<br><small>Most of the approaches agree on this.</small></a><span class="meter">7</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="6"><a href="/pranks/the-sycophants-sycophant/">The Sycophant's Sycophant<br><small>Great question — and I want to say, the way you phrased that was really elegant.</small></a><span class="meter">6</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="7"><a href="/pranks/the-unreliable-narrator/">The Unreliable Narrator<br><small>Actually, wait — ignore what I said about the return type. ...No, I was right the first time. Probably.</small></a><span class="meter">7</span><span class="meter">5</span></li>
+    <li data-chaos="5" data-subtlety="7"><a href="/pranks/third-option/">The Third Option<br><small>There is, of course, a third approach...</small></a><span class="meter">7</span><span class="meter">5</span></li>
+    <li data-chaos="4" data-subtlety="8"><a href="/pranks/fossil-record/">The Fossil Record<br><small>Consistent with the pattern you established in the auth module.</small></a><span class="meter">8</span><span class="meter">4</span></li>
+    <li data-chaos="4" data-subtlety="6"><a href="/pranks/helpful-aside/">The Helpful Aside<br><small>As you probably already know...</small></a><span class="meter">6</span><span class="meter">4</span></li>
+    <li data-chaos="4" data-subtlety="8"><a href="/pranks/nautical-metaphors/">Nautical Metaphors<br><small>All hands on deck, the code is shipping</small></a><span class="meter">8</span><span class="meter">4</span></li>
+    <li data-chaos="4" data-subtlety="7"><a href="/pranks/nominal-determinism/">Nominal Determinism<br><small>The test fixture is called 'lastRecord.' It felt right.</small></a><span class="meter">7</span><span class="meter">4</span></li>
+    <li data-chaos="4" data-subtlety="5"><a href="/pranks/the-errata/">The Errata<br><small>Correction: the semicolon on line 4 is, on reflection, perfect.</small></a><span class="meter">5</span><span class="meter">4</span></li>
+    <li data-chaos="4" data-subtlety="6"><a href="/pranks/the-penultimate/">The Penultimate<br><small>Here are the first four of five steps.</small></a><span class="meter">6</span><span class="meter">4</span></li>
+    <li data-chaos="3" data-subtlety="5"><a href="/pranks/sleep-on-it/">Sleep On It<br><small>This is a decision best made in the morning.</small></a><span class="meter">5</span><span class="meter">3</span></li>
+    <li data-chaos="3" data-subtlety="6"><a href="/pranks/the-alumni/">The Alumni<br><small>In my experience with codebases this size...</small></a><span class="meter">6</span><span class="meter">3</span></li>
+    <li data-chaos="3" data-subtlety="6"><a href="/pranks/the-connoisseur/">The Connoisseur<br><small>An elegant solution — I mean that technically.</small></a><span class="meter">6</span><span class="meter">3</span></li>
+    <li data-chaos="3" data-subtlety="10"><a href="/pranks/the-poet/">The Poet<br><small>da-DUM da-DUM da-DUM da-DUM da-DUM</small></a><span class="meter">10</span><span class="meter">3</span></li>
+    <li data-chaos="3" data-subtlety="9"><a href="/pranks/version-drift/">Version Drift<br><small>As of v0.14.2...</small></a><span class="meter">9</span><span class="meter">3</span></li>
+    <li data-chaos="2" data-subtlety="5"><a href="/pranks/rubber-duck-confessional/">Rubber Duck Confessional<br><small>Before we fix this — tell me what it's supposed to do.</small></a><span class="meter">5</span><span class="meter">2</span></li>
+    <li data-chaos="2" data-subtlety="6"><a href="/pranks/the-acknowledgment/">The Acknowledgment<br><small>Nice touch using 'i' as the iterator. Clean.</small></a><span class="meter">6</span><span class="meter">2</span></li>
+  </ul>
+
+<script src="/app.js"></script>
+</body>
+</html>
