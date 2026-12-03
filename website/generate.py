@@ -75,6 +75,13 @@ def wrap_script(text):
         "\n" + text + "EOF\n"
     )
 
+COPY_ICON = (
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/>'
+    '<line x1="14" y1="4" x2="10" y2="20"/></svg>'
+)
+
 RANDOM_SCRIPT = """#!/bin/sh
 set -e
 set -- {ids}
@@ -100,6 +107,7 @@ INDEX_PAGE = """<!doctype html>
     <span>sort by</span>
     <button class="sort-btn" data-sort="subtlety" title="sort by subtlety">Subtlety <span class="arrows"><span class="up">&uarr;</span><span class="down">&darr;</span></span></button>
     <button class="sort-btn active" data-sort="chaos" data-dir="desc" title="sort by chaos">Chaos <span class="arrows"><span class="up">&uarr;</span><span class="down">&darr;</span></span></button>
+    <span></span>
   </div>
 
   <ul id="prank-list">
@@ -141,7 +149,9 @@ def main():
     cards = "\n".join(
         '    <li data-chaos="{chaos}" data-subtlety="{subtlety}">'
         '<a href="/pranks/{id}/">{name}<br><small>{tagline}</small></a>'
-        '<span class="meter">{subtlety}</span><span class="meter">{chaos}</span></li>'.format(
+        '<span class="meter">{subtlety}</span><span class="meter">{chaos}</span>'
+        '<button class="copy-btn" data-id="{id}" title="copy install command" aria-label="copy install command">{icon}</button></li>'.format(
+            icon=COPY_ICON,
             id=p["id"],
             chaos=p["chaos"],
             subtlety=p["subtlety"],

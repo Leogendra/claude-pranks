@@ -11,7 +11,7 @@ a {
 
 /* index page */
 .page {
-  max-width: 40rem;
+  max-width: 52rem;
   margin: 2rem auto;
   padding: 0 1rem;
 }
@@ -22,7 +22,7 @@ h1 {
 
 .controls {
   display: grid;
-  grid-template-columns: 1fr 8rem 8rem;
+  grid-template-columns: 1fr 8rem 8rem 2.4rem;
   gap: 1rem;
   align-items: center;
   margin: 1.5rem 0 0.6rem;
@@ -58,7 +58,7 @@ ul {
 
 li {
   display: grid;
-  grid-template-columns: 1fr 8rem 8rem;
+  grid-template-columns: 1fr 8rem 8rem 2.4rem;
   gap: 1rem;
   border-top: 1px solid #fff;
   padding: 0.6rem 0;
@@ -75,4 +75,18 @@ li a small {
 
 .meter {
   text-align: center;
+}
+
+.copy-btn {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0;
+}
+
+.copy-btn.copied {
+  background: #fff;
+  color: #000;
 }
